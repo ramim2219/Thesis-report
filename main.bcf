@@ -2374,11 +2374,35 @@
     <bcf:datasource type="file" datatype="bibtex" glob="false">references.bib</bcf:datasource>
   </bcf:bibdata>
   <bcf:section number="0">
-    <bcf:citekey order="1" intorder="1">showattend</bcf:citekey>
-    <bcf:citekey order="2" intorder="1">zhu2015composability</bcf:citekey>
-    <bcf:citekey order="3" intorder="1">designPatterns</bcf:citekey>
-    <bcf:citekey order="4" intorder="1">cric_popularity</bcf:citekey>
-    <bcf:citekey order="5" intorder="1" nocite="1">*</bcf:citekey>
+    <bcf:citekey order="1" intorder="1">baccianella2010sentiwordnet</bcf:citekey>
+    <bcf:citekey order="2" intorder="1">vader</bcf:citekey>
+    <bcf:citekey order="3" intorder="1">pang2002thumbs</bcf:citekey>
+    <bcf:citekey order="4" intorder="1">hochreiter1997long</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">kim2014convolutional</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">semeval2014</bcf:citekey>
+    <bcf:citekey order="6" intorder="2">semeval2016</bcf:citekey>
+    <bcf:citekey order="7" intorder="1">wang2016attention</bcf:citekey>
+    <bcf:citekey order="8" intorder="1">tang2016aspect</bcf:citekey>
+    <bcf:citekey order="9" intorder="1">zhang2014review</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">read2011classifier</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">kim2014convolutional</bcf:citekey>
+    <bcf:citekey order="12" intorder="1">conneau2017very</bcf:citekey>
+    <bcf:citekey order="13" intorder="1">vaswani2017attention</bcf:citekey>
+    <bcf:citekey order="14" intorder="1">conneau2017word</bcf:citekey>
+    <bcf:citekey order="15" intorder="1">bojanowski2017enriching</bcf:citekey>
+    <bcf:citekey order="16" intorder="1">devlin2019bert</bcf:citekey>
+    <bcf:citekey order="17" intorder="1">banglish_nlp</bcf:citekey>
+    <bcf:citekey order="18" intorder="1">conneau2020unsupervised</bcf:citekey>
+    <bcf:citekey order="19" intorder="1">liu2019roberta</bcf:citekey>
+    <bcf:citekey order="20" intorder="1">chen2019aspect</bcf:citekey>
+    <bcf:citekey order="21" intorder="1">phan2020aspect</bcf:citekey>
+    <bcf:citekey order="22" intorder="1">bangla_sentiment</bcf:citekey>
+    <bcf:citekey order="23" intorder="1">zhu2015composability</bcf:citekey>
+    <bcf:citekey order="24" intorder="1">designPatterns</bcf:citekey>
+    <bcf:citekey order="25" intorder="1">wolf2020transformers</bcf:citekey>
+    <bcf:citekey order="26" intorder="1">loshchilov2019decoupled</bcf:citekey>
+    <bcf:citekey order="27" intorder="1">bangla_sentiment</bcf:citekey>
+    <bcf:citekey order="28" intorder="1" nocite="1">*</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

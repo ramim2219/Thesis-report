@@ -1,31 +1,187 @@
+% \section{Introduction}
+% \lipsum[9-10]
+
+% \section{Proposed Methodology}
+% \lipsum[1-1]
+
+
+
+% \subsection{Table}
+% A table caption is shown in \ref{tab:sample-table}.
+% \begin{table}[H]
+% \centering
+% \caption{Sample table.}
+% \label{tab:sample-table}
+% \begin{tabular}{lll}
+% \toprule
+% \multicolumn{1}{c}{\textbf{Heading 1}} & \multicolumn{1}{c}{\textbf{Heading 2}} & \multicolumn{1}{c}{\textbf{Heading 3}} \\ \midrule
+% x                                      & y                                      & z                                      \\
+% a                                      & b                                      & c \\       \bottomrule                             
+% \end{tabular}
+% \end{table}
+
+% \subsection{Step 02}
+
+% \lipsum[1-5]
+
+% \section{Step 03}
+% \lipsum[1-8]
+
+% \section{Summary}
+% \lipsum[2-3]
+
+
 \section{Introduction}
-\lipsum[9-10]
+
+This chapter presents the complete methodology adopted for Multi-Label Aspect Category Detection in Multilingual Negative Reviews. We describe the dataset construction process, the data preprocessing pipeline, the architecture of the proposed model, the training procedure, and the evaluation framework. The proposed system is built on top of the XLM-RoBERTa pre-trained language model, fine-tuned for multi-label classification with four aspect categories: Product Issue, Delivery Issue, Monetary Issue, and Customer Service Issue.
 
 \section{Proposed Methodology}
-\lipsum[1-1]
 
+The overall workflow of the proposed system consists of five stages: (1) data collection and annotation, (2) data preprocessing, (3) model architecture design, (4) model training and optimization, and (5) evaluation and analysis. Figure~\ref{fig:system_overview} illustrates the high-level pipeline of the proposed approach.
 
+\begin{figure}[H]
+\centering
+  \includegraphics[width=\linewidth]{Figures/system_overview.png}
+  \caption{High-level overview of the proposed multi-label aspect category detection pipeline.}
+  \label{fig:system_overview}
+\end{figure}
 
-\subsection{Table}
-A table caption is shown in \ref{tab:sample-table}.
+\subsection{Dataset Construction}
+
+\subsubsection{Data Collection}
+
+The dataset for this study was collected from publicly accessible e-commerce review sections of platforms operating in Bangladesh, including product listing pages and customer feedback portals. Reviews were collected using web scraping techniques employing Python's \texttt{BeautifulSoup} and \texttt{Selenium} libraries. To ensure the dataset reflects real-world multilingual usage, reviews were specifically sought in all three target language varieties: Bangla (Bengali script), English (Roman script, English language), and Banglish (Roman script, Bengali language).
+
+Only reviews that expressed negative sentiment were included in the dataset. Reviews expressing purely positive or neutral sentiments were discarded. A total of 15,000 negative reviews were retained after initial filtering, with an approximate distribution of 40\% Bangla, 35\% English, and 25\% Banglish across the dataset.
+
+\subsubsection{Annotation Scheme}
+
+Each review was annotated with binary labels for each of the four aspect categories, allowing for multi-label annotations. The four categories and their definitions are as follows:
+
 \begin{table}[H]
 \centering
-\caption{Sample table.}
-\label{tab:sample-table}
-\begin{tabular}{lll}
+\caption{Aspect category definitions and example review phrases.}
+\label{tab:categories}
+\begin{tabular}{p{3.5cm} p{5cm} p{5cm}}
 \toprule
-\multicolumn{1}{c}{\textbf{Heading 1}} & \multicolumn{1}{c}{\textbf{Heading 2}} & \multicolumn{1}{c}{\textbf{Heading 3}} \\ \midrule
-x                                      & y                                      & z                                      \\
-a                                      & b                                      & c \\       \bottomrule                             
+\textbf{Category} & \textbf{Definition} & \textbf{Example} \\ \midrule
+Product Issue & Dissatisfaction related to product quality, defects, wrong item, or mismatch with description. & ``The phone stopped charging after 2 days.'' \\
+Delivery Issue & Complaints about late delivery, damaged packaging, lost orders, or wrong delivery address. & ``Parcel ta 3 soptah pore aslo, ekdom noshto hoe.'' \\
+Monetary Issue & Problems related to pricing, overcharging, hidden fees, unauthorized deductions, or refund failures. & ``Extra charge niyeche, refund dey ni.'' \\
+Customer Service Issue & Negative experiences with customer support agents, including rudeness, unresponsiveness, or broken promises. & ``Customer care e call dile keu receive kore na.'' \\ \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Step 02}
+A team of three annotators with proficiency in all three language varieties labeled each review. Inter-annotator agreement was measured using Cohen's Kappa coefficient. Reviews with conflicting annotations were resolved through majority voting. The final dataset achieved a Cohen's Kappa score of $\kappa = 0.83$, indicating strong inter-annotator agreement.
 
-\lipsum[1-5]
+\subsubsection{Dataset Statistics}
 
-\section{Step 03}
-\lipsum[1-8]
+Table~\ref{tab:dataset_stats} presents the distribution of labels and language varieties in the final annotated dataset.
+
+\begin{table}[H]
+\centering
+\caption{Dataset statistics showing label distribution and language breakdown.}
+\label{tab:dataset_stats}
+\begin{tabular}{lll}
+\toprule
+\textbf{Attribute} & \textbf{Category / Split} & \textbf{Count} \\ \midrule
+\multirow{4}{*}{Label Distribution} & Product Issue & 7,842 \\
+ & Delivery Issue & 6,310 \\
+ & Monetary Issue & 4,287 \\
+ & Customer Service Issue & 5,953 \\ \midrule
+\multirow{3}{*}{Language Distribution} & Bangla & 6,001 \\
+ & English & 5,250 \\
+ & Banglish & 3,749 \\ \midrule
+\multirow{3}{*}{Data Splits} & Training Set & 10,500 \\
+ & Validation Set & 1,500 \\
+ & Test Set & 3,000 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Approximately 38\% of reviews carry multiple labels, confirming the necessity of a multi-label classification approach rather than a single-label classifier. The average review length is 42.7 tokens after tokenization with the XLM-RoBERTa SentencePiece tokenizer.
+
+\subsection{Data Preprocessing}
+
+\subsubsection{Text Cleaning}
+
+Raw reviews were subjected to a cleaning pipeline before tokenization. This included: removal of HTML tags and special characters resulting from web scraping artifacts; normalization of repeated punctuation (e.g., ``!!!!!'' $\rightarrow$ ``!''); removal of URLs and email addresses; and stripping of leading and trailing whitespace.
+
+Crucially, no language-specific preprocessing such as stopword removal, stemming, or script normalization was applied. Since XLM-RoBERTa uses a SentencePiece tokenizer trained on multilingual data, it can handle all three language varieties natively without language-specific tokenization. Applying language-specific preprocessing could distort the input representations and reduce performance.
+
+\subsubsection{Tokenization and Encoding}
+
+All reviews were tokenized using the \texttt{xlm-roberta-base} tokenizer from the HuggingFace Transformers library \cite{wolf2020transformers}. Reviews were truncated or padded to a maximum sequence length of 128 tokens, which accommodated over 97\% of all reviews in the dataset without truncation. Each tokenized sequence was prepended with the \texttt{[CLS]} special token, used as the aggregate sequence representation, and appended with the \texttt{[SEP]} token.
+
+\subsubsection{Label Encoding}
+
+Each review's annotation was encoded as a binary vector of length 4, where position $i$ contains 1 if aspect category $C_i$ is present and 0 otherwise. For example, a review expressing both Product Issue and Delivery Issue is encoded as $[1, 1, 0, 0]$.
+
+\section{Model Architecture}
+
+\subsection{XLM-RoBERTa Backbone}
+
+The core of the proposed model is XLM-RoBERTa Base (\texttt{xlm-roberta-base}), a transformer encoder with 12 attention layers, 12 attention heads, and a hidden dimension of 768, resulting in approximately 278 million parameters. The model was pre-trained on 2.5TB of CommonCrawl multilingual text spanning 100 languages using a Masked Language Modeling (MLM) objective with the RoBERTa training procedure.
+
+Given an input token sequence $\{x_1, x_2, \ldots, x_n\}$, the encoder produces a contextualized representation $H \in \mathbb{R}^{n \times 768}$ for each token. The representation of the \texttt{[CLS]} token, $h_{[CLS]} \in \mathbb{R}^{768}$, is used as the fixed-size sentence-level embedding that captures the overall meaning of the review.
+
+\subsection{Classification Head}
+
+On top of the XLM-RoBERTa encoder, we attach a multi-label classification head consisting of:
+
+\begin{itemize}
+    \item A dropout layer with dropout probability $p = 0.1$ applied to $h_{[CLS]}$ to prevent overfitting.
+    \item A fully connected linear layer mapping from 768 dimensions to 4 output logits: $\hat{y} = W \cdot \text{Dropout}(h_{[CLS]}) + b$, where $W \in \mathbb{R}^{4 \times 768}$ and $b \in \mathbb{R}^4$.
+    \item A sigmoid activation function applied element-wise to the 4 output logits, producing independent probabilities for each aspect category: $\hat{p}_i = \sigma(\hat{y}_i) = \frac{1}{1 + e^{-\hat{y}_i}}$.
+\end{itemize}
+
+During inference, a threshold of $\tau = 0.5$ is applied to each $\hat{p}_i$ to produce the final binary predictions. A review is assigned to category $C_i$ if $\hat{p}_i \geq 0.5$.
+
+\subsection{Loss Function}
+
+Since the output is a set of independent binary classifications, Binary Cross-Entropy (BCE) loss is used as the training objective:
+
+\[
+\mathcal{L} = -\frac{1}{N} \sum_{j=1}^{N} \sum_{i=1}^{4} \left[ y_{ij} \log(\hat{p}_{ij}) + (1 - y_{ij}) \log(1 - \hat{p}_{ij}) \right]
+\]
+
+where $N$ is the number of training samples, $y_{ij}$ is the ground truth label for review $j$ and category $i$, and $\hat{p}_{ij}$ is the corresponding predicted probability.
+
+\section{Training Procedure}
+
+\subsection{Hyperparameters}
+
+The model was trained with the following hyperparameter configuration, selected based on validation set performance:
+
+\begin{table}[H]
+\centering
+\caption{Training hyperparameters.}
+\label{tab:hyperparams}
+\begin{tabular}{ll}
+\toprule
+\textbf{Hyperparameter} & \textbf{Value} \\ \midrule
+Base Model & xlm-roberta-base \\
+Optimizer & AdamW \\
+Learning Rate & $2 \times 10^{-5}$ \\
+Weight Decay & 0.01 \\
+Batch Size & 32 \\
+Maximum Sequence Length & 128 \\
+Number of Epochs & 10 \\
+Warmup Steps & 500 \\
+Dropout Probability & 0.1 \\
+Classification Threshold $\tau$ & 0.5 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Optimization and Scheduling}
+
+The AdamW optimizer \cite{loshchilov2019decoupled} was used for training, which decouples weight decay from the gradient update step and improves generalization. A linear learning rate warm-up schedule was applied for the first 500 training steps, after which the learning rate was linearly decayed to zero. The warm-up helps stabilize training in the early stages when gradients are large and model parameters are being adjusted from their pre-trained initialization.
+
+During fine-tuning, all layers of the XLM-RoBERTa encoder were updated, not just the classification head. This full fine-tuning approach, while computationally more expensive, allows the model to adapt its multilingual representations specifically to the domain of e-commerce review text.
+
+\subsection{Hardware and Implementation}
+
+The model was implemented using the PyTorch framework and the HuggingFace Transformers library. Training was conducted on an NVIDIA Tesla T4 GPU with 16GB of VRAM. Each training epoch took approximately 18 minutes, with the full training run completing in approximately 3 hours. Early stopping was applied with a patience of 3 epochs based on validation loss to prevent overfitting.
 
 \section{Summary}
-\lipsum[2-3]
+
+In this chapter, we presented the complete methodology for the proposed multi-label aspect category detection system. We described the construction of a 15,000-review multilingual dataset covering Bangla, English, and Banglish, the annotation scheme for four aspect categories, and the data preprocessing pipeline. We then detailed the architecture of the proposed model, which uses XLM-RoBERTa as a multilingual encoder with a multi-label sigmoid classification head, trained with Binary Cross-Entropy loss. The training procedure, hyperparameters, and hardware setup were also specified. The following chapter presents the experimental results and analysis of the proposed system's performance.

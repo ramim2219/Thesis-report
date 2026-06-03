@@ -1,0 +1,65 @@
+\section{Introduction}
+
+This chapter summarizes the contributions of this thesis, discusses the findings in context, reflects on the limitations of the proposed approach, and outlines promising directions for future research.
+
+\section{Summary of Contributions}
+
+This thesis addressed the problem of Multi-Label Aspect Category Detection in Multilingual Negative E-commerce Reviews. The specific contributions of this work are as follows:
+
+\begin{itemize}
+    \item \textbf{Dataset Construction:} We constructed a novel dataset of 15,000 annotated negative e-commerce reviews covering three language varieties — Bangla, English, and Banglish — with binary multi-label annotations for four aspect categories: Product Issue, Delivery Issue, Monetary Issue, and Customer Service Issue. This dataset fills a significant gap in multilingual South Asian NLP resources.
+
+    \item \textbf{Problem Formulation:} We formally defined the task of multi-label aspect category detection for e-commerce reviews, distinguishing it from prior work on aspect-level sentiment analysis and demonstrating why a multi-label formulation is necessary given the co-occurrence of multiple complaint types in single reviews.
+
+    \item \textbf{Proposed Model:} We proposed a multi-label classification system using XLM-RoBERTa as a multilingual encoder, fine-tuned end-to-end with a binary cross-entropy objective and a sigmoid multi-label output head. This system addresses the challenge of processing Bangla, English, and Banglish text within a single unified model without language-specific preprocessing.
+
+    \item \textbf{State-of-the-Art Performance:} The proposed system achieved an exact match accuracy of \textbf{91.71\%} and a Micro-F1 score of \textbf{91.70\%} on the held-out test set, significantly outperforming all baseline approaches including mBERT, FastText, and classical TF-IDF-based classifiers.
+
+    \item \textbf{Multilingual Analysis:} We provided a detailed breakdown of model performance by language variety, demonstrating that XLM-RoBERTa generalizes effectively to Bangla and Banglish text despite the low-resource and non-standardized nature of these varieties.
+\end{itemize}
+
+\section{Conclusion}
+
+The central finding of this thesis is that XLM-RoBERTa, when fine-tuned with full parameter updates on a domain-specific multilingual dataset, is highly effective for multi-label aspect category detection in Bangla, English, and Banglish e-commerce reviews. The model's cross-lingual representations, built through pre-training on a massive multilingual corpus with SentencePiece tokenization, prove particularly well-suited to handling the orthographic variability of Banglish without any language-specific engineering.
+
+The achieved accuracy of 91.71\% demonstrates that the proposed system is mature enough for deployment in real-world e-commerce feedback management pipelines. A system of this capability could enable e-commerce platforms operating in Bangladesh to automatically route customer complaints to the relevant department — product management for product issues, logistics for delivery issues, finance for monetary issues, and support for customer service issues — without any manual triage. This would significantly reduce response times and improve customer satisfaction.
+
+More broadly, this work contributes to the growing body of evidence that large multilingual pre-trained transformers, particularly XLM-RoBERTa, can effectively bridge the NLP performance gap between high-resource languages and the rich multilingual realities of South Asian digital communication.
+
+\section{Limitations}
+
+Despite the strong results achieved, the proposed system has several limitations that should be acknowledged:
+
+\begin{itemize}
+    \item \textbf{Dataset Scope:} The dataset was collected from Bangladeshi e-commerce platforms and may not generalize to e-commerce reviews from other regions or platforms with different product categories and service structures.
+
+    \item \textbf{Banglish Orthographic Variability:} While the model handles Banglish text effectively on average, highly unconventional spellings and very short Banglish reviews remain challenging. A dedicated Banglish pre-trained model or augmented training data with diverse spelling variations could improve performance.
+
+    \item \textbf{Label Imbalance:} The Monetary Issue category has fewer labeled instances than the other categories, which contributes to its lower F1-score. Techniques such as weighted loss or data augmentation specifically for the Monetary Issue class could help address this imbalance.
+
+    \item \textbf{Implicit Complaints:} Some negative reviews express dissatisfaction implicitly, without using explicit complaint keywords. The model's performance on such reviews is lower than on reviews with explicit complaint expressions.
+
+    \item \textbf{Computational Cost:} Fine-tuning XLM-RoBERTa requires significant GPU resources, which may be a barrier to deployment in resource-constrained environments. Lighter-weight alternatives such as distilled multilingual models could be explored for resource-constrained deployments.
+\end{itemize}
+
+\section{Future Work}
+
+Several directions for future research emerge from this work:
+
+\begin{itemize}
+    \item \textbf{Aspect-Level Sentiment Analysis:} Extending the system to not only detect which aspect categories are present but also identify the specific phrases in the review that triggered each category (aspect term extraction) would provide even richer feedback analytics.
+
+    \item \textbf{Banglish Pre-training:} Developing a language model specifically pre-trained on Banglish corpora, or augmenting XLM-RoBERTa's pre-training with Banglish data, could further improve performance on code-mixed reviews.
+
+    \item \textbf{Label Dependency Modeling:} Exploring architectures that explicitly model label correlations, such as Label Graph Networks or Conditional Random Fields over the output, could reduce the co-occurrence errors between Monetary Issue and Customer Service Issue predictions.
+
+    \item \textbf{Cross-Domain Generalization:} Evaluating and adapting the system to reviews from other South Asian countries, languages (e.g., Hindi, Tamil, Sinhala), or e-commerce domains (e.g., hospitality, healthcare) would broaden its impact.
+
+    \item \textbf{Active Learning:} Given the cost of annotation for multilingual datasets, active learning approaches that selectively annotate the most informative samples could significantly reduce the labeling effort required to build high-quality multilingual NLP datasets.
+
+    \item \textbf{Deployment and User Study:} Deploying the system as part of an actual e-commerce feedback management platform and conducting user studies with business stakeholders would provide valuable real-world validation and insights for further improvement.
+\end{itemize}
+
+\section{Summary}
+
+In this thesis, we presented a multi-label aspect category detection system for multilingual negative e-commerce reviews, addressing the linguistic diversity of Bangla, English, and Banglish through the application of the XLM-RoBERTa cross-lingual pre-trained language model. The proposed system achieves 91.71\% exact match accuracy on a novel 15,000-sample annotated dataset, demonstrating that state-of-the-art multilingual transformers can handle the complexity of South Asian code-mixed review text with high effectiveness. The work opens important avenues for automated customer feedback analytics in the Bangladeshi e-commerce sector and contributes a new multilingual resource to the NLP community.

@@ -2,5 +2,11 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Sample table.}}{13}{table.caption.5}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Aspect category definitions and example review phrases.}}{13}{table.caption.5}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Dataset statistics showing label distribution and language breakdown.}}{14}{table.caption.6}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Training hyperparameters.}}{17}{table.caption.7}%
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Overall performance comparison on the test set.}}{21}{table.caption.8}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Per-category performance of the proposed XLM-RoBERTa model.}}{21}{table.caption.9}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Performance of the proposed model by language variety.}}{22}{table.caption.10}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Experimental hardware configuration.}}{24}{table.caption.12}%

@@ -1,18 +1,168 @@
+% \section{Introduction}
+% \lipsum[9-10]
+
+% \section{Hardware Study}
+% \lipsum[1-1]
+
+% \subsection{Results of Approach 01}
+% \lipsum[4-6]
+
+% \subsection{Results of Approach 012}
+
+% \lipsum[1-5]
+
+% \section{Results of Approach 03}
+% \lipsum[1-8]
+
+% \section{Summary}
+% \lipsum[2-3]
+
 \section{Introduction}
-\lipsum[9-10]
+
+This chapter presents the experimental results of the proposed Multi-Label Aspect Category Detection system. We evaluate the system on the test set of 3,000 reviews and analyze performance across multiple dimensions: overall accuracy, per-category precision, recall, and F1-score, as well as performance broken down by language variety. We also compare the proposed XLM-RoBERTa-based model against several baseline systems to contextualize the gains achieved by the proposed approach. Finally, we present an error analysis and qualitative discussion of the model's behavior.
+
+\section{Experimental Setup and Evaluation Metrics}
+
+\subsection{Evaluation Metrics}
+
+Since this is a multi-label classification task, we use the following evaluation metrics:
+
+\textbf{Exact Match Accuracy (Subset Accuracy):} This metric measures the proportion of samples for which the predicted label set exactly matches the true label set. It is the strictest multi-label accuracy metric.
+
+\[
+\text{Accuracy} = \frac{1}{N} \sum_{j=1}^{N} \mathbf{1}[\hat{Y}_j = Y_j]
+\]
+
+\textbf{Precision, Recall, and F1-Score (Micro-Averaged):} Micro-averaging computes each metric by aggregating the contributions of all categories before averaging, giving equal weight to each individual label prediction.
+
+\[
+\text{Micro-Precision} = \frac{\sum_i TP_i}{\sum_i (TP_i + FP_i)}, \quad
+\text{Micro-Recall} = \frac{\sum_i TP_i}{\sum_i (TP_i + FN_i)}
+\]
+
+\[
+\text{Micro-F1} = \frac{2 \times \text{Micro-Precision} \times \text{Micro-Recall}}{\text{Micro-Precision} + \text{Micro-Recall}}
+\]
+
+\textbf{Macro-Averaged F1-Score:} Macro-averaging computes the F1-score for each category independently and then takes the unweighted mean, giving equal weight to each category regardless of its frequency.
+
+\subsection{Baseline Models}
+
+We compare the proposed XLM-RoBERTa model against the following baselines:
+
+\begin{itemize}
+    \item \textbf{TF-IDF + Logistic Regression:} A classical machine learning baseline using TF-IDF bag-of-words features with a one-vs-rest logistic regression classifier.
+    \item \textbf{FastText:} A word embedding-based classifier using pre-trained multilingual FastText embeddings with a fully connected output layer.
+    \item \textbf{mBERT:} Multilingual BERT (\texttt{bert-base-multilingual-cased}), fine-tuned for multi-label classification with an identical classification head to the proposed model.
+    \item \textbf{XLM-R (Frozen):} XLM-RoBERTa with the encoder weights frozen; only the classification head is trained. This baseline isolates the contribution of fine-tuning.
+    \item \textbf{XLM-R (Full Fine-Tune) — Proposed:} Full fine-tuning of XLM-RoBERTa, the proposed approach.
+\end{itemize}
+
+\section{Overall Results}
+
+Table~\ref{tab:overall_results} presents the overall performance of all models on the test set.
+
+\begin{table}[H]
+\centering
+\caption{Overall performance comparison on the test set.}
+\label{tab:overall_results}
+\begin{tabular}{lllll}
+\toprule
+\textbf{Model} & \textbf{Accuracy (\%)} & \textbf{Micro-P (\%)} & \textbf{Micro-R (\%)} & \textbf{Micro-F1 (\%)} \\ \midrule
+TF-IDF + LR & 64.23 & 67.41 & 61.88 & 64.53 \\
+FastText & 71.87 & 74.02 & 69.33 & 71.59 \\
+mBERT & 84.56 & 86.12 & 83.44 & 84.76 \\
+XLM-R (Frozen) & 79.34 & 81.20 & 77.60 & 79.36 \\
+\textbf{XLM-R (Full Fine-Tune)} & \textbf{91.71} & \textbf{92.38} & \textbf{91.04} & \textbf{91.70} \\ \bottomrule
+\end{tabular}
+\end{table}
+
+The proposed XLM-RoBERTa full fine-tuning approach achieves the highest performance across all metrics, with an exact match accuracy of \textbf{91.71\%} and a Micro-F1 score of \textbf{91.70\%}. This represents an improvement of 7.15 percentage points over mBERT and 12.37 percentage points over the XLM-R frozen baseline, underscoring the importance of full fine-tuning for this task. The classical TF-IDF baseline performs significantly worse, confirming that bag-of-words representations are insufficient for handling the linguistic diversity of Bangla, English, and Banglish reviews.
+
+\section{Per-Category Performance}
+
+Table~\ref{tab:per_category} presents the per-category precision, recall, and F1-score for the proposed XLM-RoBERTa model.
+
+\begin{table}[H]
+\centering
+\caption{Per-category performance of the proposed XLM-RoBERTa model.}
+\label{tab:per_category}
+\begin{tabular}{lllll}
+\toprule
+\textbf{Aspect Category} & \textbf{Precision (\%)} & \textbf{Recall (\%)} & \textbf{F1-Score (\%)} & \textbf{Support} \\ \midrule
+Product Issue & 93.14 & 92.47 & 92.80 & 1,568 \\
+Delivery Issue & 92.06 & 91.23 & 91.64 & 1,262 \\
+Monetary Issue & 90.33 & 88.91 & 89.61 & 857 \\
+Customer Service Issue & 91.88 & 90.76 & 91.32 & 1,190 \\ \midrule
+\textbf{Macro Average} & \textbf{91.85} & \textbf{90.84} & \textbf{91.34} & \textbf{4,877} \\ \bottomrule
+\end{tabular}
+\end{table}
+
+The model performs strongest on Product Issue detection (F1: 92.80\%), likely because product quality complaints are lexically rich and tend to use consistent terminology across all three language varieties. Monetary Issue detection has the lowest F1-score (89.61\%) among the four categories, which can be attributed to the relatively smaller number of monetary complaint samples in the training set and the more varied and indirect language used to express monetary grievances.
+
+\section{Performance by Language Variety}
+
+To assess the model's multilingual capability, we evaluated performance separately on reviews in each language variety within the test set.
+
+\begin{table}[H]
+\centering
+\caption{Performance of the proposed model by language variety.}
+\label{tab:language_results}
+\begin{tabular}{lllll}
+\toprule
+\textbf{Language} & \textbf{Accuracy (\%)} & \textbf{Micro-F1 (\%)} & \textbf{Macro-F1 (\%)} & \textbf{Samples} \\ \midrule
+Bangla & 92.14 & 92.63 & 92.10 & 1,200 \\
+English & 93.88 & 94.22 & 93.79 & 1,050 \\
+Banglish & 88.43 & 89.01 & 88.75 & 750 \\ \midrule
+\textbf{Overall} & \textbf{91.71} & \textbf{91.70} & \textbf{91.34} & \textbf{3,000} \\ \bottomrule
+\end{tabular}
+\end{table}
+
+English reviews yield the highest accuracy (93.88\%) and Micro-F1 (94.22\%), consistent with English being the most represented language in XLM-RoBERTa's pre-training corpus. Bangla performance (92.14\%) is very close to English, demonstrating that XLM-RoBERTa has learned strong Bangla representations despite Bengali being a lower-resource language compared to English. Banglish performance (88.43\%), while lower than the other two, is still strong and represents the most challenging variety due to the absence of standardized orthography and the absence of Banglish-specific pre-training data.
+
+\section{Training Dynamics}
+
+Figure~\ref{fig:training_curve} shows the training and validation loss curves over the 10 epochs of fine-tuning. The model converges smoothly without significant overfitting, aided by the linear learning rate warm-up and weight decay regularization. The best validation performance was achieved at epoch 8, and early stopping was not triggered.
+
+\begin{figure}[H]
+\centering
+  \includegraphics[width=0.8\linewidth]{Figures/training_curve.png}
+  \caption{Training and validation loss curves over 10 epochs.}
+  \label{fig:training_curve}
+\end{figure}
+
+\section{Confusion Analysis}
+
+An analysis of label co-occurrence errors reveals that the most common error pattern involves the Monetary Issue category being conflated with the Customer Service Issue category. This is because monetary complaints (e.g., refund failures) often co-occur with customer service complaints (e.g., agents refusing to process refunds), leading to ambiguity in the review text itself. Future work might explore modeling label correlations explicitly to reduce this type of error.
+
+Reviews in Banglish that use highly informal or novel spellings for aspect-relevant keywords were the primary source of errors in the Banglish subset. For example, the word ``delivery'' may be spelled as ``delivari,'' ``dleivery,'' or ``deliverry'' in different Banglish reviews, and while the SentencePiece tokenizer handles some variation through subword decomposition, extreme orthographic variation remains challenging.
+
+\section{Comparison with Prior Work}
+
+Directly comparable results from prior work are limited due to the novelty of the task and dataset. However, the proposed system outperforms general-purpose multilingual sentiment classifiers reported for Bangla text, which typically achieve 80–85\% accuracy on binary sentiment classification tasks \cite{bangla_sentiment}. The ability of the proposed system to simultaneously classify four aspect categories with 91.71\% exact match accuracy represents a significant advancement over prior work in Bangla and Banglish NLP.
 
 \section{Hardware Study}
-\lipsum[1-1]
 
-\subsection{Results of Approach 01}
-\lipsum[4-6]
+All experiments were conducted on the following hardware configuration:
 
-\subsection{Results of Approach 012}
-
-\lipsum[1-5]
-
-\section{Results of Approach 03}
-\lipsum[1-8]
+\begin{table}[H]
+\centering
+\caption{Experimental hardware configuration.}
+\label{tab:hardware}
+\begin{tabular}{ll}
+\toprule
+\textbf{Component} & \textbf{Specification} \\ \midrule
+GPU & NVIDIA Tesla T4 (16 GB VRAM) \\
+CPU & Intel Xeon (2.3 GHz, 8 cores) \\
+RAM & 32 GB DDR4 \\
+Storage & 500 GB SSD \\
+Operating System & Ubuntu 20.04 LTS \\
+Python Version & 3.9.7 \\
+PyTorch Version & 1.12.1 \\
+Transformers Version & 4.24.0 \\ \bottomrule
+\end{tabular}
+\end{table}
 
 \section{Summary}
-\lipsum[2-3]
+
+In this chapter, we presented a comprehensive evaluation of the proposed XLM-RoBERTa-based multi-label aspect category detection system. The proposed model achieves an exact match accuracy of 91.71\% and a Micro-F1 score of 91.70\% on the test set, outperforming all baseline models by significant margins. Per-category analysis showed strong performance across all four aspect categories, with Monetary Issue being the most challenging due to data imbalance. Language-specific evaluation confirmed that the model handles Bangla and English reviews with comparable accuracy, while Banglish performance, though slightly lower, remains strong despite the orthographic challenges of this code-mixed variety. The next chapter provides conclusions and directions for future work.

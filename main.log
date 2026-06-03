@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.6.4)  4 JUN 2026 04:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.6.4)  4 JUN 2026 04:39
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1814,7 +1814,7 @@ Package csquotes Info: Redefining alias 'default' -> 'english'.
 LaTeX Font Info:    Trying to load font information for T1+ptm on input line 39.
  (C:\Users\RaMiM\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd
 File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
-) (main.aux (title_page.aux) (author_declaration.aux) (signature.aux))
+) (main.aux)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 39.
@@ -1967,14 +1967,13 @@ Package gensymb Info: Using \Omega for \ohm on input line 39.
 Package gensymb Warning: Not defining \micro.
 
 Package hyperref Info: Link coloring ON on input line 39.
-(main.out) (main.out)
 \@outlinefile=\write6
 \openout6 = `main.out'.
 
 \openout2 = `title_page.aux'.
 
- (title_page.tex
-<puc_logo.png, id=133, 963.6pt x 780.9175pt>
+(title_page.tex
+<puc_logo.png, id=6, 963.6pt x 780.9175pt>
 File: puc_logo.png Graphic file (type png)
 <use puc_logo.png>
 Package pdftex.def Info: puc_logo.png  used on input line 12.
@@ -2047,33 +2046,28 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 [3
 
 
-]) (main.toc)
+])
+No file main.toc.
 \tf@toc=\write7
 \openout7 = `main.toc'.
 
- [4
+[4
 
 ]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[5] (main.lof)
+No file main.lof.
 \tf@lof=\write8
 \openout8 = `main.lof'.
 
- [6
+[5
 
-] (main.lot)
+]
+No file main.lot.
 \tf@lot=\write9
 \openout9 = `main.lot'.
 
- [7
+[6
 
-] (abstract.tex) [8
+] (abstract.tex) [7
 
 ]
 Chapter 1.
@@ -2096,12 +2090,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [2]
-<Figures/poster.jpg, id=225, 475.7775pt x 356.33125pt>
-File: Figures/poster.jpg Graphic file (type jpg)
-<use Figures/poster.jpg>
-Package pdftex.def Info: Figures/poster.jpg  used on input line 16.
-(pdftex.def)             Requested size: 426.79135pt x 319.65665pt.
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -2109,7 +2097,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[3 <./Figures/poster.jpg>])
+[3])
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -2118,6 +2106,41 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [4]
+Chapter 2.
+(chapters/literature_review.tex
+
+LaTeX Warning: Citation 'baccianella2010sentiwordnet' on page 5 undefined on input line 32.
+
+
+LaTeX Warning: Citation 'vader' on page 5 undefined on input line 32.
+
+
+LaTeX Warning: Citation 'pang2002thumbs' on page 5 undefined on input line 34.
+
+[5
+
+]
+
+LaTeX Warning: Citation 'hochreiter1997long' on page 6 undefined on input line 36.
+
+
+LaTeX Warning: Citation 'kim2014convolutional' on page 6 undefined on input line 36.
+
+
+LaTeX Warning: Citation 'semeval2014' on page 6 undefined on input line 42.
+
+
+LaTeX Warning: Citation 'semeval2016' on page 6 undefined on input line 42.
+
+
+LaTeX Warning: Citation 'wang2016attention' on page 6 undefined on input line 42.
+
+
+LaTeX Warning: Citation 'tang2016aspect' on page 6 undefined on input line 42.
+
+
+LaTeX Warning: Citation 'zhang2014review' on page 6 undefined on input line 48.
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -2125,11 +2148,19 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[5]
-Chapter 2.
-(chapters/literature_review.tex [6
+[6]
 
-]
+LaTeX Warning: Citation 'read2011classifier' on page 7 undefined on input line 50.
+
+
+LaTeX Warning: Citation 'kim2014convolutional' on page 7 undefined on input line 56.
+
+
+LaTeX Warning: Citation 'conneau2017very' on page 7 undefined on input line 56.
+
+
+LaTeX Warning: Citation 'vaswani2017attention' on page 7 undefined on input line 62.
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -2139,6 +2170,18 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [7]
 
+LaTeX Warning: Citation 'conneau2017word' on page 8 undefined on input line 72.
+
+
+LaTeX Warning: Citation 'bojanowski2017enriching' on page 8 undefined on input line 72.
+
+
+LaTeX Warning: Citation 'devlin2019bert' on page 8 undefined on input line 74.
+
+
+LaTeX Warning: Citation 'banglish_nlp' on page 8 undefined on input line 82.
+
+
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
 (fancyhdr)                \setlength{\headheight}{14.49998pt}.
@@ -2147,13 +2190,28 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [8]
 
+LaTeX Warning: Citation 'conneau2020unsupervised' on page 9 undefined on input line 86.
+
+
+LaTeX Warning: Citation 'liu2019roberta' on page 9 undefined on input line 86.
+
+
+LaTeX Warning: Citation 'chen2019aspect' on page 9 undefined on input line 92.
+
+
+LaTeX Warning: Citation 'phan2020aspect' on page 9 undefined on input line 92.
+
+
+LaTeX Warning: Citation 'bangla_sentiment' on page 9 undefined on input line 94.
+
+
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
 (fancyhdr)                \setlength{\headheight}{14.49998pt}.
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[9]
+[9])
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -2161,17 +2219,36 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[10])
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[11]
+[10]
 Chapter 3.
-(chapters/methodology.tex [12
+(chapters/methodology.tex
+
+LaTeX Warning: Reference `fig:system_overview' on page 11 undefined on input line 40.
+
+
+LaTeX Warning: File `Figures/system_overview.png' not found on input line 44.
+
+
+chapters/methodology.tex:44: Package pdftex.def Error: File `Figures/system_overview.png' not found: using draft setting.
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.44 ...h=\linewidth]{Figures/system_overview.png}
+                                                  
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 44.
+(C:\Users\RaMiM\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1pcr.fd
+File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `pcr' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+ [11
 
 ]
 
@@ -2181,7 +2258,30 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
+[12]
+Underfull \hbox (badness 4699) in paragraph at lines 70--70
+\T1/ptm/m/n/12 (+20) over-charg-ing, hid-den fees,
+ []
+
+
+Underfull \hbox (badness 5203) in paragraph at lines 71--71
+[]|\T1/ptm/m/n/12 (+20) Negative ex-pe-ri-ences with
+ []
+
+
+LaTeX Warning: Reference `tab:dataset_stats' on page 13 undefined on input line 79.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
 [13]
+
+LaTeX Warning: Citation 'wolf2020transformers' on page 14 undefined on input line 113.
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -2197,7 +2297,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[15])
+[15]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -2207,6 +2307,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [16]
 
+LaTeX Warning: Citation 'loshchilov2019decoupled' on page 17 undefined on input line 177.
+
+)
+
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
 (fancyhdr)                \setlength{\headheight}{14.49998pt}.
@@ -2214,10 +2318,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [17]
-Chapter 4.
-(chapters/results.tex [18
-
-]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -2225,7 +2325,19 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[19]
+[18]
+Chapter 4.
+(chapters/results.tex [19
+
+]
+
+LaTeX Warning: Reference `tab:overall_results' on page 20 undefined on input line 63.
+
+
+Overfull \hbox (36.00964pt too wide) in paragraph at lines 69--78
+ [][] 
+ []
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -2235,6 +2347,9 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [20]
 
+LaTeX Warning: Reference `tab:per_category' on page 21 undefined on input line 84.
+
+
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
 (fancyhdr)                \setlength{\headheight}{14.49998pt}.
@@ -2243,13 +2358,34 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [21]
 
+LaTeX Warning: Reference `fig:training_curve' on page 22 undefined on input line 125.
+
+
+LaTeX Warning: File `Figures/training_curve.png' not found on input line 129.
+
+
+chapters/results.tex:129: Package pdftex.def Error: File `Figures/training_curve.png' not found: using draft setting.
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.129 ....8\linewidth]{Figures/training_curve.png}
+                                                  
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
 (fancyhdr)                \setlength{\headheight}{14.49998pt}.
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[22])
+[22]
+
+LaTeX Warning: Citation 'bangla_sentiment' on page 23 undefined on input line 142.
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -2257,40 +2393,57 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[23]
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 99.
- (C:\Users\RaMiM\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1pcr.fd
-File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
-)
-Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `pcr' (encoding: T1).
-(microtype)             For optimal results, create family-specific settings.
-(microtype)             See the microtype manual for details.
- [24
+[23])
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[24] [25
 
 ] (main.aux (title_page.aux) (author_declaration.aux) (signature.aux))
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-04-28>
  ***********
-Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: E9F2EAB7651782F062E1EBB05AF5F17F;4535.
+
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `main.out':
+(rerunfilecheck)             Before: <no file>
+(rerunfilecheck)             After:  548CCF6B6CAC94F6418DAB5F8075C910;8669.
+
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                main
+(biblatex)                and rerun LaTeX afterwards.
+
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 45584 strings out of 467683
- 854197 string characters out of 5414722
- 1866866 words of memory out of 5000000
- 73570 multiletter control sequences out of 15000+600000
- 683723 words of font info for 217 fonts, out of 8000000 for 9000
+ 45711 strings out of 467683
+ 856748 string characters out of 5414722
+ 1857389 words of memory out of 5000000
+ 73618 multiletter control sequences out of 15000+600000
+ 691220 words of font info for 262 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 123i,14n,147p,1250b,1900s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (33 pages, 417981 bytes).
+ 123i,14n,147p,1635b,1839s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam7.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/RaMiM/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (33 pages, 505868 bytes).
 PDF statistics:
- 377 PDF objects out of 1000 (max. 8388607)
- 73 named destinations out of 1000 (max. 500000)
- 59671 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 344 PDF objects out of 1000 (max. 8388607)
+ 106 named destinations out of 1000 (max. 500000)
+ 66066 words of extra memory for PDF output out of 74296 (max. 10000000)
 
