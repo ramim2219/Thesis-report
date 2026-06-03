@@ -1,0 +1,166 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{showattend}{inproceedings}{}{}
+      \name{author}{8}{}{%
+        {{hash=dc2232b001fa318a37c38c2de1bd6b09}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Kelvin},
+           giveni={K\bibinitperiod}}}%
+        {{hash=8aa66e8231cc2fdbe67aa4f18ca970c6}{%
+           family={Ba},
+           familyi={B\bibinitperiod},
+           given={Jimmy},
+           giveni={J\bibinitperiod}}}%
+        {{hash=9ca4d6f3496c5a623fcad2f5de58670b}{%
+           family={Kiros},
+           familyi={K\bibinitperiod},
+           given={Ryan},
+           giveni={R\bibinitperiod}}}%
+        {{hash=3da7501a79d9346572c7fd6e41b615df}{%
+           family={Cho},
+           familyi={C\bibinitperiod},
+           given={Kyunghyun},
+           giveni={K\bibinitperiod}}}%
+        {{hash=ccec1ccd2e1aa86960eb2e872c6b7020}{%
+           family={Courville},
+           familyi={C\bibinitperiod},
+           given={Aaron},
+           giveni={A\bibinitperiod}}}%
+        {{hash=a4cfbd5d09c24f350cab6033efc92863}{%
+           family={Salakhudinov},
+           familyi={S\bibinitperiod},
+           given={Ruslan},
+           giveni={R\bibinitperiod}}}%
+        {{hash=52ee9a9c95c17c9f1957bb28defd9fbb}{%
+           family={Zemel},
+           familyi={Z\bibinitperiod},
+           given={Rich},
+           giveni={R\bibinitperiod}}}%
+        {{hash=40a8e4774982146adc2688546f54efb2}{%
+           family={Bengio},
+           familyi={B\bibinitperiod},
+           given={Yoshua},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {PMLR}%
+      }
+      \strng{namehash}{4122580c3599b10d5b7fc11a33af75cc}
+      \strng{fullhash}{30daf56e0c9e43df7dd3900ce49e07c3}
+      \strng{fullhashraw}{30daf56e0c9e43df7dd3900ce49e07c3}
+      \strng{bibnamehash}{4122580c3599b10d5b7fc11a33af75cc}
+      \strng{authorbibnamehash}{4122580c3599b10d5b7fc11a33af75cc}
+      \strng{authornamehash}{4122580c3599b10d5b7fc11a33af75cc}
+      \strng{authorfullhash}{30daf56e0c9e43df7dd3900ce49e07c3}
+      \strng{authorfullhashraw}{30daf56e0c9e43df7dd3900ce49e07c3}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{International conference on machine learning}
+      \field{title}{Show, attend and tell: Neural image caption generation with visual attention}
+      \field{year}{2015}
+      \field{pages}{2048\bibrangedash 2057}
+      \range{pages}{10}
+    \endentry
+    \entry{zhu2015composability}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=50f10f09174d83ca7fae4d7d22fb5495}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Hong},
+           giveni={H\bibinitperiod}}}%
+        {{hash=145bc56bd21a117a63f9c10b4655acba}{%
+           family={Bayley},
+           familyi={B\bibinitperiod},
+           given={Ian},
+           giveni={I\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{9b0f7df0d466a5720ee56dc15bee9ffa}
+      \strng{fullhash}{9b0f7df0d466a5720ee56dc15bee9ffa}
+      \strng{fullhashraw}{9b0f7df0d466a5720ee56dc15bee9ffa}
+      \strng{bibnamehash}{9b0f7df0d466a5720ee56dc15bee9ffa}
+      \strng{authorbibnamehash}{9b0f7df0d466a5720ee56dc15bee9ffa}
+      \strng{authornamehash}{9b0f7df0d466a5720ee56dc15bee9ffa}
+      \strng{authorfullhash}{9b0f7df0d466a5720ee56dc15bee9ffa}
+      \strng{authorfullhashraw}{9b0f7df0d466a5720ee56dc15bee9ffa}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Software Engineering}
+      \field{number}{11}
+      \field{title}{On the composability of design patterns}
+      \field{volume}{41}
+      \field{year}{2015}
+      \field{pages}{1138\bibrangedash 1152}
+      \range{pages}{15}
+    \endentry
+    \entry{designPatterns}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=bfbd7e425d4b1ba353123ed3b99bd326}{%
+           family={Mu},
+           familyi={M\bibinitperiod},
+           given={Huaxin},
+           giveni={H\bibinitperiod}}}%
+        {{hash=c539f904236054459f857851b14582ea}{%
+           family={Jiang},
+           familyi={J\bibinitperiod},
+           given={Shuai},
+           giveni={S\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{30ebf4edd4f5cbf0118228954515d708}
+      \strng{fullhash}{30ebf4edd4f5cbf0118228954515d708}
+      \strng{fullhashraw}{30ebf4edd4f5cbf0118228954515d708}
+      \strng{bibnamehash}{30ebf4edd4f5cbf0118228954515d708}
+      \strng{authorbibnamehash}{30ebf4edd4f5cbf0118228954515d708}
+      \strng{authornamehash}{30ebf4edd4f5cbf0118228954515d708}
+      \strng{authorfullhash}{30ebf4edd4f5cbf0118228954515d708}
+      \strng{authorfullhashraw}{30ebf4edd4f5cbf0118228954515d708}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2011 IEEE 2nd International Conference on Software Engineering and Service Science}
+      \field{title}{Design patterns in software development}
+      \field{year}{2011}
+      \field{pages}{322\bibrangedash 325}
+      \range{pages}{4}
+    \endentry
+    \entry{cric_popularity}{misc}{}{}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Available online: \url{https://www.icc-cricket.com/media-releases/1346930} (accessed on: 26 January 2022).}
+      \field{title}{2019 Men's Cricket World Cup most watched ever.}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+
