@@ -1,102 +1,102 @@
-% \section{Introduction}
-% \lipsum[9-10]
-
-% \section{Background Study}
-% \lipsum[1-1]
-% Vision transformer based captioning is proposed in ~\cite{showattend}.
-
-% \subsection{Convolutional Neural Network}
-% \lipsum[4-6]
-
-% \subsection{Software Design Pattern}
-% Zhu et al.~\cite{zhu2015composability} proposed a model for designing software approach. ~\cite{designPatterns} describes a process about software design pattern.
-% \lipsum[1-5]
-
-% \section{Related Review for Sports Video Classification System}
-% \lipsum[1-8]
-% ~\cite{cric_popularity} shows an statistics about the popularity of cricket videos.
-
-% \section{Summary}
-% \lipsum[2-3]
-
-
-
 \section{Introduction}
-
-This chapter surveys the existing body of research relevant to the problem of multi-label aspect category detection in multilingual negative reviews. We examine foundational work in sentiment analysis and opinion mining, progress in aspect-based sentiment analysis (ABSA), advances in multilingual and code-mixed NLP, and the evolution of transformer-based pre-trained language models that underpin our proposed approach.
+\lipsum[9-10]
 
 \section{Background Study}
+\lipsum[1-1]
+Vision transformer based captioning is proposed in ~\cite{showattend}.
 
-\subsection{Sentiment Analysis and Opinion Mining}
+\subsection{Convolutional Neural Network}
+\lipsum[4-6]
 
-Sentiment analysis, also referred to as opinion mining, is one of the most extensively studied problems in NLP. The goal of sentiment analysis is to identify the sentiment polarity — positive, negative, or neutral — of a given piece of text. Early work in this area relied on lexicon-based approaches, where sentiment scores were assigned to words using hand-crafted sentiment lexicons such as SentiWordNet \cite{baccianella2010sentiwordnet} and VADER \cite{vader}. These lexicon-based methods were interpretable and required no labeled training data, but they struggled with context-dependent expressions, negation, and sarcasm.
+\subsection{Software Design Pattern}
+Zhu et al.~\cite{zhu2015composability} proposed a model for designing software approach. ~\cite{designPatterns} describes a process about software design pattern.
+\lipsum[1-5]
 
-Machine learning-based approaches soon followed, employing classifiers such as Naive Bayes, Support Vector Machines (SVM), and Maximum Entropy models trained on bag-of-words or TF-IDF feature representations \cite{pang2002thumbs}. While these methods outperformed lexicon-based systems on benchmark datasets, they failed to capture the sequential and contextual nature of language.
-
-The introduction of deep learning changed this landscape significantly. Recurrent Neural Networks (RNNs) and their gated variants, specifically Long Short-Term Memory (LSTM) \cite{hochreiter1997long} and Gated Recurrent Units (GRU), enabled models to learn sequential dependencies in text. Convolutional Neural Networks (CNNs) applied to text classification \cite{kim2014convolutional} also showed strong performance by capturing local n-gram features efficiently.
-
-\subsection{Aspect-Based Sentiment Analysis (ABSA)}
-
-Sentiment analysis at the document or sentence level provides only a coarse-grained view of opinion. Aspect-Based Sentiment Analysis (ABSA) refines this by identifying specific aspects of an entity — such as the food, service, or ambiance of a restaurant — and determining the sentiment expressed toward each aspect. This fine-grained analysis is far more informative for decision-making purposes.
-
-SemEval shared tasks \cite{semeval2014, semeval2016} have been instrumental in standardizing ABSA benchmarks and driving research progress. These tasks introduced datasets in the restaurant and laptop domains, prompting the development of numerous neural architectures. Attention mechanisms \cite{wang2016attention} allowed models to focus on aspect-relevant portions of a sentence, while memory networks \cite{tang2016aspect} further improved aspect-specific representation learning.
-
-In the e-commerce domain, ABSA has been applied to product reviews to identify aspects such as battery life, screen quality, and price. However, most of this work treats ABSA as a sequence labeling problem at the word or phrase level, aiming to identify opinion targets explicitly in the text. Aspect Category Detection (ACD), in contrast, operates at the level of predefined categories and does not require the explicit mention of aspect terms — making it more robust when aspect terms are implicit.
-
-\subsection{Multi-Label Classification}
-
-Multi-label classification is a generalization of the standard single-label classification task, where each instance can be associated with multiple class labels simultaneously \cite{zhang2014review}. In the context of text classification, a document may belong to multiple topic categories or, as in our case, a review may express multiple types of complaints.
-
-Classical approaches to multi-label classification include Binary Relevance, which trains one binary classifier per label independently, and Classifier Chains, which models label dependencies by conditioning each classifier on the predictions of preceding ones \cite{read2011classifier}. Label Powerset methods treat each unique label combination as a single class, but suffer from exponential growth in the number of classes as the number of labels increases.
-
-Neural approaches to multi-label classification typically use a shared encoder followed by a multi-label output layer with sigmoid activations and Binary Cross-Entropy (BCE) loss, which treats each label as an independent binary prediction. This formulation allows the model to predict any combination of labels and is the approach adopted in this work.
-
-\subsection{Convolutional Neural Networks in NLP}
-
-Convolutional Neural Networks (CNNs) were originally developed for image recognition tasks but have been successfully adapted for NLP. Kim \cite{kim2014convolutional} demonstrated that a simple CNN architecture with multiple filter sizes could achieve competitive performance on sentence classification tasks. Subsequent work explored deeper CNN architectures \cite{conneau2017very} and the integration of CNNs with attention mechanisms for ABSA.
-
-CNNs are particularly effective at capturing local patterns and n-gram features in text, making them useful for tasks where short phrases carry significant meaning. However, they have limited ability to capture long-range dependencies, which is a shortcoming addressed by recurrent and transformer-based architectures.
-
-\subsection{Transformer Architecture and Self-Attention}
-
-The transformer architecture, introduced by Vaswani et al. \cite{vaswani2017attention} in the landmark paper ``Attention is All You Need,'' fundamentally changed NLP. By replacing recurrence with a multi-head self-attention mechanism, transformers can model relationships between all positions in a sequence simultaneously, overcoming the long-range dependency limitations of RNNs. The self-attention mechanism computes a weighted representation of each token by attending to all other tokens in the sequence, allowing the model to capture complex contextual relationships.
-
-The transformer architecture also enables highly parallel computation, significantly reducing training time compared to sequential RNN-based models. This efficiency, combined with strong representational capacity, made transformers the foundation for the next generation of large pre-trained language models.
-
-\section{Related Work on Multilingual and Code-Mixed NLP}
-
-\subsection{Multilingual Text Classification}
-
-Text classification in multilingual settings presents unique challenges because models must generalize across languages that differ in morphology, syntax, and script. Early multilingual approaches relied on machine translation to convert all text into a single language before classification, but this introduces translation errors and loses language-specific nuances.
-
-Cross-lingual word embeddings, such as MUSE \cite{conneau2017word} and FastText multilingual embeddings \cite{bojanowski2017enriching}, aligned word vector spaces across languages, enabling zero-shot or few-shot transfer. However, these methods struggled with morphologically rich languages and did not capture contextual word meanings.
-
-The advent of multilingual pre-trained transformer models dramatically improved the state of the art in cross-lingual NLP. mBERT \cite{devlin2019bert}, a multilingual version of BERT trained on 104 languages simultaneously, showed surprising zero-shot cross-lingual transfer capabilities despite having no explicit cross-lingual training objective.
-
-\subsection{Code-Mixed NLP}
-
-Code-mixing, the alternation between two or more languages within a single utterance, is a widespread phenomenon in multilingual communities worldwide. In South Asia, code-mixing between English and local languages such as Hindi, Bengali, and Tamil is particularly common in informal written communication, including social media posts and online reviews.
-
-Banglish, the code-mixed variety of Bengali written in the Roman script, presents additional challenges beyond standard code-mixing because it involves a script change (from Bengali to Roman) in addition to language alternation. Unlike Hindi-English code-mixing (Hinglish), Banglish has no standardized orthography, so the same word may be spelled in multiple ways by different writers.
-
-Research on Banglish NLP is relatively nascent. \cite{banglish_nlp} explored sentiment analysis on Banglish social media data using character-level models, arguing that character-level approaches are more robust to spelling variations than word-level models. However, the effectiveness of large multilingual pre-trained models on Banglish text had not been systematically investigated before works in this area emerged.
-
-\subsection{XLM-RoBERTa for Multilingual Tasks}
-
-XLM-RoBERTa (XLM-R) \cite{conneau2020unsupervised} is a cross-lingual language model pre-trained on 2.5 terabytes of CommonCrawl data covering 100 languages using the RoBERTa \cite{liu2019roberta} training methodology. Unlike mBERT, XLM-R is trained with a Masked Language Modeling (MLM) objective on a significantly larger and more balanced multilingual corpus, resulting in substantially stronger cross-lingual representations.
-
-XLM-R has achieved state-of-the-art results across a wide range of cross-lingual benchmarks, including XNLI (cross-lingual natural language inference), XQuAD (cross-lingual question answering), and MLQA. Importantly, XLM-R demonstrates strong performance on low-resource languages and has been shown to handle code-mixed text effectively, even for languages and scripts not explicitly in its training corpus, due to the model's ability to leverage subword representations via SentencePiece tokenization.
-
-\section{Related Work on E-Commerce Review Analysis}
-
-Several studies have examined aspect-based analysis of e-commerce product reviews. \cite{chen2019aspect} proposed a graph-based model for aspect-level sentiment classification in English product reviews, achieving strong results on the SemEval benchmarks. \cite{phan2020aspect} explored multi-task learning frameworks that jointly perform aspect detection and sentiment classification.
-
-In the Bangladeshi context, e-commerce NLP research is limited but growing. Work on Bangla sentiment analysis has largely focused on social media data \cite{bangla_sentiment}, and multi-label classification of Bangla reviews has not been well-studied. The intersection of multilingual review analysis with multi-label categorization specifically tailored to the four complaint categories — Product, Delivery, Monetary, and Customer Service — represents a novel contribution of this thesis.
-
-\section{Software Design Considerations}
-
-From a software engineering perspective, the design of NLP systems involves several architectural decisions. Zhu et al.~\cite{zhu2015composability} proposed a model for designing composable software components, principles of which are applicable to the modular design of our data preprocessing pipeline, model training, and evaluation framework. \cite{designPatterns} describes fundamental software design patterns that informed the separation of concerns between data loading, model inference, and result logging modules in our implementation.
+\section{Related Review for Sports Video Classification System}
+\lipsum[1-8]
+~\cite{cric_popularity} shows an statistics about the popularity of cricket videos.
 
 \section{Summary}
+\lipsum[2-3]
 
-In this chapter, we reviewed the literature spanning sentiment analysis, aspect-based sentiment analysis, multi-label classification, transformer architectures, and multilingual NLP. We identified that while substantial progress has been made in English-centric ABSA and multilingual classification, the specific problem of multi-label aspect category detection in Bangla-English-Banglish e-commerce reviews remains understudied. The XLM-RoBERTa model emerges from this review as the most suitable pre-trained backbone for our task, given its strong multilingual representations and demonstrated effectiveness on low-resource and code-mixed languages. The next chapter details our proposed methodology for addressing this problem.
+
+
+% \section{Introduction}
+
+% This chapter surveys the existing body of research relevant to the problem of multi-label aspect category detection in multilingual negative reviews. We examine foundational work in sentiment analysis and opinion mining, progress in aspect-based sentiment analysis (ABSA), advances in multilingual and code-mixed NLP, and the evolution of transformer-based pre-trained language models that underpin our proposed approach.
+
+% \section{Background Study}
+
+% \subsection{Sentiment Analysis and Opinion Mining}
+
+% Sentiment analysis, also referred to as opinion mining, is one of the most extensively studied problems in NLP. The goal of sentiment analysis is to identify the sentiment polarity — positive, negative, or neutral — of a given piece of text. Early work in this area relied on lexicon-based approaches, where sentiment scores were assigned to words using hand-crafted sentiment lexicons such as SentiWordNet \cite{baccianella2010sentiwordnet} and VADER \cite{vader}. These lexicon-based methods were interpretable and required no labeled training data, but they struggled with context-dependent expressions, negation, and sarcasm.
+
+% Machine learning-based approaches soon followed, employing classifiers such as Naive Bayes, Support Vector Machines (SVM), and Maximum Entropy models trained on bag-of-words or TF-IDF feature representations \cite{pang2002thumbs}. While these methods outperformed lexicon-based systems on benchmark datasets, they failed to capture the sequential and contextual nature of language.
+
+% The introduction of deep learning changed this landscape significantly. Recurrent Neural Networks (RNNs) and their gated variants, specifically Long Short-Term Memory (LSTM) \cite{hochreiter1997long} and Gated Recurrent Units (GRU), enabled models to learn sequential dependencies in text. Convolutional Neural Networks (CNNs) applied to text classification \cite{kim2014convolutional} also showed strong performance by capturing local n-gram features efficiently.
+
+% \subsection{Aspect-Based Sentiment Analysis (ABSA)}
+
+% Sentiment analysis at the document or sentence level provides only a coarse-grained view of opinion. Aspect-Based Sentiment Analysis (ABSA) refines this by identifying specific aspects of an entity — such as the food, service, or ambiance of a restaurant — and determining the sentiment expressed toward each aspect. This fine-grained analysis is far more informative for decision-making purposes.
+
+% SemEval shared tasks \cite{semeval2014, semeval2016} have been instrumental in standardizing ABSA benchmarks and driving research progress. These tasks introduced datasets in the restaurant and laptop domains, prompting the development of numerous neural architectures. Attention mechanisms \cite{wang2016attention} allowed models to focus on aspect-relevant portions of a sentence, while memory networks \cite{tang2016aspect} further improved aspect-specific representation learning.
+
+% In the e-commerce domain, ABSA has been applied to product reviews to identify aspects such as battery life, screen quality, and price. However, most of this work treats ABSA as a sequence labeling problem at the word or phrase level, aiming to identify opinion targets explicitly in the text. Aspect Category Detection (ACD), in contrast, operates at the level of predefined categories and does not require the explicit mention of aspect terms — making it more robust when aspect terms are implicit.
+
+% \subsection{Multi-Label Classification}
+
+% Multi-label classification is a generalization of the standard single-label classification task, where each instance can be associated with multiple class labels simultaneously \cite{zhang2014review}. In the context of text classification, a document may belong to multiple topic categories or, as in our case, a review may express multiple types of complaints.
+
+% Classical approaches to multi-label classification include Binary Relevance, which trains one binary classifier per label independently, and Classifier Chains, which models label dependencies by conditioning each classifier on the predictions of preceding ones \cite{read2011classifier}. Label Powerset methods treat each unique label combination as a single class, but suffer from exponential growth in the number of classes as the number of labels increases.
+
+% Neural approaches to multi-label classification typically use a shared encoder followed by a multi-label output layer with sigmoid activations and Binary Cross-Entropy (BCE) loss, which treats each label as an independent binary prediction. This formulation allows the model to predict any combination of labels and is the approach adopted in this work.
+
+% \subsection{Convolutional Neural Networks in NLP}
+
+% Convolutional Neural Networks (CNNs) were originally developed for image recognition tasks but have been successfully adapted for NLP. Kim \cite{kim2014convolutional} demonstrated that a simple CNN architecture with multiple filter sizes could achieve competitive performance on sentence classification tasks. Subsequent work explored deeper CNN architectures \cite{conneau2017very} and the integration of CNNs with attention mechanisms for ABSA.
+
+% CNNs are particularly effective at capturing local patterns and n-gram features in text, making them useful for tasks where short phrases carry significant meaning. However, they have limited ability to capture long-range dependencies, which is a shortcoming addressed by recurrent and transformer-based architectures.
+
+% \subsection{Transformer Architecture and Self-Attention}
+
+% The transformer architecture, introduced by Vaswani et al. \cite{vaswani2017attention} in the landmark paper ``Attention is All You Need,'' fundamentally changed NLP. By replacing recurrence with a multi-head self-attention mechanism, transformers can model relationships between all positions in a sequence simultaneously, overcoming the long-range dependency limitations of RNNs. The self-attention mechanism computes a weighted representation of each token by attending to all other tokens in the sequence, allowing the model to capture complex contextual relationships.
+
+% The transformer architecture also enables highly parallel computation, significantly reducing training time compared to sequential RNN-based models. This efficiency, combined with strong representational capacity, made transformers the foundation for the next generation of large pre-trained language models.
+
+% \section{Related Work on Multilingual and Code-Mixed NLP}
+
+% \subsection{Multilingual Text Classification}
+
+% Text classification in multilingual settings presents unique challenges because models must generalize across languages that differ in morphology, syntax, and script. Early multilingual approaches relied on machine translation to convert all text into a single language before classification, but this introduces translation errors and loses language-specific nuances.
+
+% Cross-lingual word embeddings, such as MUSE \cite{conneau2017word} and FastText multilingual embeddings \cite{bojanowski2017enriching}, aligned word vector spaces across languages, enabling zero-shot or few-shot transfer. However, these methods struggled with morphologically rich languages and did not capture contextual word meanings.
+
+% The advent of multilingual pre-trained transformer models dramatically improved the state of the art in cross-lingual NLP. mBERT \cite{devlin2019bert}, a multilingual version of BERT trained on 104 languages simultaneously, showed surprising zero-shot cross-lingual transfer capabilities despite having no explicit cross-lingual training objective.
+
+% \subsection{Code-Mixed NLP}
+
+% Code-mixing, the alternation between two or more languages within a single utterance, is a widespread phenomenon in multilingual communities worldwide. In South Asia, code-mixing between English and local languages such as Hindi, Bengali, and Tamil is particularly common in informal written communication, including social media posts and online reviews.
+
+% Banglish, the code-mixed variety of Bengali written in the Roman script, presents additional challenges beyond standard code-mixing because it involves a script change (from Bengali to Roman) in addition to language alternation. Unlike Hindi-English code-mixing (Hinglish), Banglish has no standardized orthography, so the same word may be spelled in multiple ways by different writers.
+
+% Research on Banglish NLP is relatively nascent. \cite{banglish_nlp} explored sentiment analysis on Banglish social media data using character-level models, arguing that character-level approaches are more robust to spelling variations than word-level models. However, the effectiveness of large multilingual pre-trained models on Banglish text had not been systematically investigated before works in this area emerged.
+
+% \subsection{XLM-RoBERTa for Multilingual Tasks}
+
+% XLM-RoBERTa (XLM-R) \cite{conneau2020unsupervised} is a cross-lingual language model pre-trained on 2.5 terabytes of CommonCrawl data covering 100 languages using the RoBERTa \cite{liu2019roberta} training methodology. Unlike mBERT, XLM-R is trained with a Masked Language Modeling (MLM) objective on a significantly larger and more balanced multilingual corpus, resulting in substantially stronger cross-lingual representations.
+
+% XLM-R has achieved state-of-the-art results across a wide range of cross-lingual benchmarks, including XNLI (cross-lingual natural language inference), XQuAD (cross-lingual question answering), and MLQA. Importantly, XLM-R demonstrates strong performance on low-resource languages and has been shown to handle code-mixed text effectively, even for languages and scripts not explicitly in its training corpus, due to the model's ability to leverage subword representations via SentencePiece tokenization.
+
+% \section{Related Work on E-Commerce Review Analysis}
+
+% Several studies have examined aspect-based analysis of e-commerce product reviews. \cite{chen2019aspect} proposed a graph-based model for aspect-level sentiment classification in English product reviews, achieving strong results on the SemEval benchmarks. \cite{phan2020aspect} explored multi-task learning frameworks that jointly perform aspect detection and sentiment classification.
+
+% In the Bangladeshi context, e-commerce NLP research is limited but growing. Work on Bangla sentiment analysis has largely focused on social media data \cite{bangla_sentiment}, and multi-label classification of Bangla reviews has not been well-studied. The intersection of multilingual review analysis with multi-label categorization specifically tailored to the four complaint categories — Product, Delivery, Monetary, and Customer Service — represents a novel contribution of this thesis.
+
+% \section{Software Design Considerations}
+
+% From a software engineering perspective, the design of NLP systems involves several architectural decisions. Zhu et al.~\cite{zhu2015composability} proposed a model for designing composable software components, principles of which are applicable to the modular design of our data preprocessing pipeline, model training, and evaluation framework. \cite{designPatterns} describes fundamental software design patterns that informed the separation of concerns between data loading, model inference, and result logging modules in our implementation.
+
+% \section{Summary}
+
+% In this chapter, we reviewed the literature spanning sentiment analysis, aspect-based sentiment analysis, multi-label classification, transformer architectures, and multilingual NLP. We identified that while substantial progress has been made in English-centric ABSA and multilingual classification, the specific problem of multi-label aspect category detection in Bangla-English-Banglish e-commerce reviews remains understudied. The XLM-RoBERTa model emerges from this review as the most suitable pre-trained backbone for our task, given its strong multilingual representations and demonstrated effectiveness on low-resource and code-mixed languages. The next chapter details our proposed methodology for addressing this problem.

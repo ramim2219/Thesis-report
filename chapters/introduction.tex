@@ -1,82 +1,82 @@
-% \section{Introduction}
-% \lipsum[7-8] 
-
-% \section{Motivation}
-% \lipsum[4-5]
-
-% \section{Application}
-% \lipsum[4-5]
-
-% \section{Poster Presentation}
-% \lipsum[1-1]
-% An overview of poster presentation is shown in Fig.~\ref{fig:poster_presentation}.
-
-% \begin{figure}[H]
-% \centering
-%   \includegraphics[width=\linewidth]{Figures/poster.jpg}
-%   \caption{Example of poster presentation.}
-%   \label{fig:poster_presentation}
-% \end{figure}
-
-% \subsection{Subsection of Test}
-% \lipsum[1-2]
-% \subsection{Subsection 2 of Test}
-% \lipsum[1-2]
-
-% \section{Summary}
-% % \lipsum[1-1]
-% In this chapter, we have discussed some terms about the software engineering.
-
-
-
-
 \section{Introduction}
-
-In the era of digital commerce, online reviews have become a cornerstone of consumer decision-making and business intelligence. E-commerce platforms such as Daraz, Shajgoj, Chaldal, and international giants like Amazon and Alibaba accumulate millions of product and service reviews every day. While positive reviews highlight what businesses do well, negative reviews are particularly valuable as they expose specific areas of failure and customer dissatisfaction. A single negative review may simultaneously express frustration about a defective product, a delayed delivery, an unfair charge, and a rude customer service representative — making it a multi-faceted signal that businesses must decode accurately.
-
-Aspect Category Detection (ACD) is the Natural Language Processing (NLP) task of identifying which aspects or dimensions of a product or service are mentioned in a given review. In the context of e-commerce, we define four primary aspect categories that encapsulate the most common sources of customer complaints: Product Issue, Delivery Issue, Monetary Issue, and Customer Service Issue. Detecting these categories automatically, at scale, and across multiple languages is a challenging yet commercially vital task.
-
-The linguistic landscape of Bangladesh presents a particularly complex challenge. Bangladeshi consumers write reviews in three distinct linguistic styles: standard Bangla (written in Bengali script), English, and Banglish — a code-mixed form of the Bangla language written using the Roman/English alphabet. Each of these language varieties follows different syntactic and orthographic rules, and Banglish in particular has no standardized spelling, making it highly informal and variable. This multilingual nature of the review corpus demands a model capable of understanding cross-lingual and code-mixed text without language-specific preprocessing.
-
-This thesis presents a system for Multi-Label Aspect Category Detection in Multilingual Negative Reviews. We leverage XLM-RoBERTa, a state-of-the-art cross-lingual language model pre-trained on 100 languages, to encode review texts and classify them into one or more of the four defined aspect categories. Our dataset consists of 15,000 manually annotated negative reviews collected from e-commerce platforms, covering all three language varieties. The proposed model achieves an overall accuracy of 91.71\%, demonstrating the effectiveness of large pre-trained multilingual transformers in handling this complex, real-world, multi-label classification problem.
+\lipsum[7-8] 
 
 \section{Motivation}
+\lipsum[4-5]
 
-The growth of e-commerce in South Asia, particularly in Bangladesh, has been exponential over the past decade. With this growth comes an enormous volume of user-generated content in the form of reviews. Business owners and platform administrators lack the time and resources to manually read and categorize every complaint. An automated, intelligent system that can accurately identify the type of issue present in a negative review enables businesses to route feedback to the appropriate department, prioritize systemic problems, and take corrective action faster.
+\section{Application}
+\lipsum[4-5]
 
-Moreover, most existing sentiment analysis and aspect-based sentiment analysis (ABSA) systems are designed for high-resource, monolingual languages, primarily English. There is a significant gap in the literature when it comes to multilingual and code-mixed review analysis, especially for South Asian languages. The Banglish phenomenon is particularly underexplored, as it does not fit neatly into any single language category and requires a model with robust multilingual representations.
+\section{Poster Presentation}
+\lipsum[1-1]
+An overview of poster presentation is shown in Fig.~\ref{fig:poster_presentation}.
 
-This work is motivated by the need to bridge this gap by building a system that works across Bangla, English, and Banglish simultaneously, without requiring separate models or language-detection preprocessing steps. The success of this system can directly inform the development of automated customer feedback management tools for Bangladeshi and South Asian e-commerce platforms.
+\begin{figure}[H]
+\centering
+  \includegraphics[width=\linewidth]{Figures/poster.jpg}
+  \caption{Example of poster presentation.}
+  \label{fig:poster_presentation}
+\end{figure}
 
-\section{Objectives}
-
-The primary objectives of this research are as follows:
-
-\begin{itemize}
-    \item To collect and curate a dataset of 15,000 multilingual negative e-commerce reviews in Bangla, English, and Banglish, annotated with one or more aspect category labels.
-    \item To frame the problem as a multi-label text classification task, where a single review may simultaneously belong to multiple aspect categories.
-    \item To apply and fine-tune the XLM-RoBERTa multilingual pre-trained language model for the multi-label aspect category detection task.
-    \item To evaluate the performance of the proposed system using standard classification metrics including accuracy, precision, recall, and F1-score.
-    \item To analyze the model's ability to handle the linguistic diversity of Bangla, English, and code-mixed Banglish text without language-specific engineering.
-\end{itemize}
-
-\section{Problem Statement}
-
-Given a negative review $r$ written in one of three languages — Bangla, English, or Banglish — the task is to predict a set of aspect category labels $Y \subseteq \{C_1, C_2, C_3, C_4\}$, where:
-
-\begin{itemize}
-    \item $C_1$ = Product Issue (e.g., defective item, wrong size, poor quality)
-    \item $C_2$ = Delivery Issue (e.g., late delivery, damaged packaging, wrong address)
-    \item $C_3$ = Monetary Issue (e.g., overcharging, hidden fees, refund problems)
-    \item $C_4$ = Customer Service Issue (e.g., rude staff, unresponsive support, false promises)
-\end{itemize}
-
-This is a multi-label classification problem because a single review can express dissatisfaction across multiple aspect categories simultaneously. Unlike multi-class classification, the output is not a single label but a binary vector of length four, where each dimension indicates the presence or absence of the corresponding aspect category.
-
-\section{Scope and Limitations}
-
-The scope of this research is confined to negative e-commerce reviews. We do not address neutral or positive reviews, as the aspect category detection is most actionable and meaningful in the context of complaints. The system is designed to handle text input only; reviews containing images, video, or audio are outside the scope of this work. Additionally, while the model generalizes well across the three language varieties in our dataset, its performance on entirely new languages or heavily domain-shifted text may vary and would require further fine-tuning.
+\subsection{Subsection of Test}
+\lipsum[1-2]
+\subsection{Subsection 2 of Test}
+\lipsum[1-2]
 
 \section{Summary}
+% \lipsum[1-1]
+In this chapter, we have discussed some terms about the software engineering.
 
-In this chapter, we introduced the problem of multi-label aspect category detection in multilingual negative reviews. We discussed the motivation behind this work, particularly the challenges posed by the multilingual nature of Bangladeshi e-commerce reviews and the commercial value of automated feedback categorization. We defined four aspect categories, formulated the problem as a multi-label classification task, and stated the objectives of the research. The following chapters present a comprehensive review of related literature, the proposed methodology, experimental results, and conclusions.
+
+
+
+% \section{Introduction}
+
+% In the era of digital commerce, online reviews have become a cornerstone of consumer decision-making and business intelligence. E-commerce platforms such as Daraz, Shajgoj, Chaldal, and international giants like Amazon and Alibaba accumulate millions of product and service reviews every day. While positive reviews highlight what businesses do well, negative reviews are particularly valuable as they expose specific areas of failure and customer dissatisfaction. A single negative review may simultaneously express frustration about a defective product, a delayed delivery, an unfair charge, and a rude customer service representative — making it a multi-faceted signal that businesses must decode accurately.
+
+% Aspect Category Detection (ACD) is the Natural Language Processing (NLP) task of identifying which aspects or dimensions of a product or service are mentioned in a given review. In the context of e-commerce, we define four primary aspect categories that encapsulate the most common sources of customer complaints: Product Issue, Delivery Issue, Monetary Issue, and Customer Service Issue. Detecting these categories automatically, at scale, and across multiple languages is a challenging yet commercially vital task.
+
+% The linguistic landscape of Bangladesh presents a particularly complex challenge. Bangladeshi consumers write reviews in three distinct linguistic styles: standard Bangla (written in Bengali script), English, and Banglish — a code-mixed form of the Bangla language written using the Roman/English alphabet. Each of these language varieties follows different syntactic and orthographic rules, and Banglish in particular has no standardized spelling, making it highly informal and variable. This multilingual nature of the review corpus demands a model capable of understanding cross-lingual and code-mixed text without language-specific preprocessing.
+
+% This thesis presents a system for Multi-Label Aspect Category Detection in Multilingual Negative Reviews. We leverage XLM-RoBERTa, a state-of-the-art cross-lingual language model pre-trained on 100 languages, to encode review texts and classify them into one or more of the four defined aspect categories. Our dataset consists of 15,000 manually annotated negative reviews collected from e-commerce platforms, covering all three language varieties. The proposed model achieves an overall accuracy of 91.71\%, demonstrating the effectiveness of large pre-trained multilingual transformers in handling this complex, real-world, multi-label classification problem.
+
+% \section{Motivation}
+
+% The growth of e-commerce in South Asia, particularly in Bangladesh, has been exponential over the past decade. With this growth comes an enormous volume of user-generated content in the form of reviews. Business owners and platform administrators lack the time and resources to manually read and categorize every complaint. An automated, intelligent system that can accurately identify the type of issue present in a negative review enables businesses to route feedback to the appropriate department, prioritize systemic problems, and take corrective action faster.
+
+% Moreover, most existing sentiment analysis and aspect-based sentiment analysis (ABSA) systems are designed for high-resource, monolingual languages, primarily English. There is a significant gap in the literature when it comes to multilingual and code-mixed review analysis, especially for South Asian languages. The Banglish phenomenon is particularly underexplored, as it does not fit neatly into any single language category and requires a model with robust multilingual representations.
+
+% This work is motivated by the need to bridge this gap by building a system that works across Bangla, English, and Banglish simultaneously, without requiring separate models or language-detection preprocessing steps. The success of this system can directly inform the development of automated customer feedback management tools for Bangladeshi and South Asian e-commerce platforms.
+
+% \section{Objectives}
+
+% The primary objectives of this research are as follows:
+
+% \begin{itemize}
+%     \item To collect and curate a dataset of 15,000 multilingual negative e-commerce reviews in Bangla, English, and Banglish, annotated with one or more aspect category labels.
+%     \item To frame the problem as a multi-label text classification task, where a single review may simultaneously belong to multiple aspect categories.
+%     \item To apply and fine-tune the XLM-RoBERTa multilingual pre-trained language model for the multi-label aspect category detection task.
+%     \item To evaluate the performance of the proposed system using standard classification metrics including accuracy, precision, recall, and F1-score.
+%     \item To analyze the model's ability to handle the linguistic diversity of Bangla, English, and code-mixed Banglish text without language-specific engineering.
+% \end{itemize}
+
+% \section{Problem Statement}
+
+% Given a negative review $r$ written in one of three languages — Bangla, English, or Banglish — the task is to predict a set of aspect category labels $Y \subseteq \{C_1, C_2, C_3, C_4\}$, where:
+
+% \begin{itemize}
+%     \item $C_1$ = Product Issue (e.g., defective item, wrong size, poor quality)
+%     \item $C_2$ = Delivery Issue (e.g., late delivery, damaged packaging, wrong address)
+%     \item $C_3$ = Monetary Issue (e.g., overcharging, hidden fees, refund problems)
+%     \item $C_4$ = Customer Service Issue (e.g., rude staff, unresponsive support, false promises)
+% \end{itemize}
+
+% This is a multi-label classification problem because a single review can express dissatisfaction across multiple aspect categories simultaneously. Unlike multi-class classification, the output is not a single label but a binary vector of length four, where each dimension indicates the presence or absence of the corresponding aspect category.
+
+% \section{Scope and Limitations}
+
+% The scope of this research is confined to negative e-commerce reviews. We do not address neutral or positive reviews, as the aspect category detection is most actionable and meaningful in the context of complaints. The system is designed to handle text input only; reviews containing images, video, or audio are outside the scope of this work. Additionally, while the model generalizes well across the three language varieties in our dataset, its performance on entirely new languages or heavily domain-shifted text may vary and would require further fine-tuning.
+
+% \section{Summary}
+
+% In this chapter, we introduced the problem of multi-label aspect category detection in multilingual negative reviews. We discussed the motivation behind this work, particularly the challenges posed by the multilingual nature of Bangladeshi e-commerce reviews and the commercial value of automated feedback categorization. We defined four aspect categories, formulated the problem as a multi-label classification task, and stated the objectives of the research. The following chapters present a comprehensive review of related literature, the proposed methodology, experimental results, and conclusions.
